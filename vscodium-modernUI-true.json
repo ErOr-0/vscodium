@@ -1,0 +1,570 @@
+{
+  "label": "vscodium",
+  "modernUI": "true",
+  "workbenchClass": "monaco-enable-motion monaco-workbench linux chromium nopanel panel-position-bottom panel-alignment-center file-icons-enabled vs-dark vscode-theme-defaults-themes-2026-dark-json",
+  "dom": {
+    "rendererIsDom": false,
+    "screenCanvases": [
+      {
+        "cls": "xterm-link-layer",
+        "display": "",
+        "w": 752,
+        "h": 255
+      },
+      {
+        "cls": "",
+        "display": "",
+        "w": 752,
+        "h": 255
+      }
+    ],
+    "chain": [
+      {
+        "tag": "DIV",
+        "cls": "xterm-screen",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none",
+        "inline": "width: 752px; height: 255px;"
+      },
+      {
+        "tag": "DIV",
+        "cls": "xterm-scrollable-element ",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none",
+        "inline": "position: relative; background-color: rgb(25, 26, 27);"
+      },
+      {
+        "tag": "DIV",
+        "cls": "terminal xterm focus",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none",
+        "inline": "background-color: rgb(25, 26, 27);"
+      },
+      {
+        "tag": "DIV",
+        "cls": "terminal-xterm-host",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none"
+      },
+      {
+        "tag": "DIV",
+        "cls": "terminal-wrapper active",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none"
+      },
+      {
+        "tag": "DIV",
+        "cls": "terminal-split-pane",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none"
+      },
+      {
+        "tag": "DIV",
+        "cls": "split-view-view visible",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none",
+        "inline": "left: 0px; width: 792px;"
+      },
+      {
+        "tag": "DIV",
+        "cls": "split-view-container",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none",
+        "inline": "overflow: hidden;"
+      },
+      {
+        "tag": "DIV",
+        "cls": "monaco-scrollable-element ",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none",
+        "inline": "position: relative; overflow: hidden;"
+      },
+      {
+        "tag": "DIV",
+        "cls": "monaco-split-view2 horizontal",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none"
+      },
+      {
+        "tag": "DIV",
+        "cls": "terminal-group",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none",
+        "inline": ""
+      },
+      {
+        "tag": "DIV",
+        "cls": "terminal-groups-container",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none"
+      },
+      {
+        "tag": "DIV",
+        "cls": "terminal-outer-container",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none"
+      },
+      {
+        "tag": "DIV",
+        "cls": "split-view-view visible",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none",
+        "inline": "left: 0px; width: 792px;"
+      },
+      {
+        "tag": "DIV",
+        "cls": "split-view-container",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none",
+        "inline": "overflow: hidden;"
+      },
+      {
+        "tag": "DIV",
+        "cls": "monaco-scrollable-element ",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none",
+        "inline": "position: relative; overflow: hidden;"
+      },
+      {
+        "tag": "DIV",
+        "cls": "monaco-split-view2 horizontal",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none"
+      },
+      {
+        "tag": "DIV",
+        "cls": "pane-body shell-integration integrated-terminal wide",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none"
+      },
+      {
+        "tag": "DIV",
+        "cls": "pane expanded horizontal merged-header",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none",
+        "inline": "border-left: 1px solid var(--vscode-panelSection-border);"
+      },
+      {
+        "tag": "DIV",
+        "cls": "split-view-view visible",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none",
+        "inline": "left: 0px; width: 792px;"
+      },
+      {
+        "tag": "DIV",
+        "cls": "split-view-container",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none",
+        "inline": "overflow: hidden;"
+      },
+      {
+        "tag": "DIV",
+        "cls": "monaco-scrollable-element ",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none",
+        "inline": "position: relative; overflow: hidden;"
+      },
+      {
+        "tag": "DIV",
+        "cls": "monaco-split-view2 horizontal",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none"
+      },
+      {
+        "tag": "DIV",
+        "cls": "monaco-pane-view",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none"
+      },
+      {
+        "tag": "DIV",
+        "cls": "composite panel",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none"
+      },
+      {
+        "tag": "DIV",
+        "cls": "content",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none",
+        "inline": "width: 792px; height: 265px;"
+      },
+      {
+        "tag": "DIV",
+        "cls": "part panel basepanel bottom pane-composite-part",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none",
+        "inline": "background-color: rgb(25, 26, 27); border-left-color: rgb(42, 43, 44); border-right-color: rgb(42, 43, 44); border-bottom-color: rgb(42, 43, 44); --vscode-workbench-bottompane-font-size: 13px;"
+      },
+      {
+        "tag": "DIV",
+        "cls": "split-view-view visible",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none",
+        "inline": "top: 543px; height: 300px;"
+      },
+      {
+        "tag": "DIV",
+        "cls": "split-view-container",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none",
+        "inline": "overflow: hidden;"
+      },
+      {
+        "tag": "DIV",
+        "cls": "monaco-scrollable-element ",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none",
+        "inline": "position: relative; overflow: hidden;"
+      },
+      {
+        "tag": "DIV",
+        "cls": "monaco-split-view2 vertical",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none"
+      },
+      {
+        "tag": "DIV",
+        "cls": "monaco-grid-branch-node",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none"
+      },
+      {
+        "tag": "DIV",
+        "cls": "split-view-view visible",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none",
+        "inline": "left: 348px; width: 792px;"
+      },
+      {
+        "tag": "DIV",
+        "cls": "split-view-container",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none",
+        "inline": "overflow: hidden;"
+      },
+      {
+        "tag": "DIV",
+        "cls": "monaco-scrollable-element ",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none",
+        "inline": "position: relative; overflow: hidden;"
+      },
+      {
+        "tag": "DIV",
+        "cls": "monaco-split-view2 horizontal",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none"
+      },
+      {
+        "tag": "DIV",
+        "cls": "monaco-grid-branch-node",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none"
+      },
+      {
+        "tag": "DIV",
+        "cls": "split-view-view visible",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none",
+        "inline": "top: 35px; height: 843px;"
+      },
+      {
+        "tag": "DIV",
+        "cls": "split-view-container",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none",
+        "inline": "overflow: hidden;"
+      },
+      {
+        "tag": "DIV",
+        "cls": "monaco-scrollable-element ",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none",
+        "inline": "position: relative; overflow: hidden;"
+      },
+      {
+        "tag": "DIV",
+        "cls": "monaco-split-view2 vertical",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none"
+      },
+      {
+        "tag": "DIV",
+        "cls": "monaco-grid-branch-node",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none"
+      },
+      {
+        "tag": "DIV",
+        "cls": "monaco-grid-view",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none"
+      },
+      {
+        "tag": "DIV",
+        "cls": "monaco-enable-motion monaco-workbench linux chromium panel-position-bottom panel-alignment-center file-icons-enabled vs-",
+        "font": "13px / 18.2px system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "ff": "system-ui, Ubuntu, \"Droid Sans\", sans-serif",
+        "fs": "13px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none",
+        "inline": "--vscode-workbench-font-size: 13px; --modern-ui-shell-background: #191a1b; width: 1440px; height: 900px; --window-zoom-factor: 1;"
+      },
+      {
+        "tag": "BODY",
+        "cls": "",
+        "font": "11px \"Times New Roman\"",
+        "ff": "\"Times New Roman\"",
+        "fs": "11px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none"
+      },
+      {
+        "tag": "HTML",
+        "cls": "",
+        "font": "16px \"Times New Roman\"",
+        "ff": "\"Times New Roman\"",
+        "fs": "16px",
+        "zoom": "1",
+        "ffs": "normal",
+        "fsa": "none"
+      }
+    ],
+    "hiddenCanvasParents": [
+      "terminal xterm focus"
+    ],
+    "tmpCanvasFontNow": "10px sans-serif W=9.4384765625",
+    "tmpCanvasAfterManualSet": "28px monospace W=16.857421875",
+    "freshAttachedProbe": "28px monospace W=16.857421875",
+    "detachedProbe": "28px monospace W=16.857421875",
+    "fontLog": [
+      {
+        "set": " normal 14px 'Droid Sans Mono', monospace, monospace",
+        "got": "14px \"Droid Sans Mono\", monospace, monospace",
+        "connected": false,
+        "sameDoc": true,
+        "hasView": true,
+        "parent": null,
+        "w": 8.43,
+        "n": 305
+      },
+      {
+        "set": " bold 14px 'Droid Sans Mono', monospace, monospace",
+        "got": "bold 14px \"Droid Sans Mono\", monospace, monospace",
+        "connected": true,
+        "sameDoc": true,
+        "hasView": true,
+        "parent": "terminal xterm focus",
+        "w": 8.43,
+        "n": 28
+      },
+      {
+        "set": " normal 14px 'Droid Sans Mono', monospace, monospace",
+        "got": "14px \"Droid Sans Mono\", monospace, monospace",
+        "connected": true,
+        "sameDoc": true,
+        "hasView": true,
+        "parent": "terminal xterm focus",
+        "w": 8.43,
+        "n": 68
+      },
+      {
+        "set": "normal 28px monospace",
+        "got": "28px monospace",
+        "connected": true,
+        "sameDoc": true,
+        "hasView": true,
+        "parent": "terminal xterm focus",
+        "w": 16.86,
+        "n": 2
+      },
+      {
+        "set": "normal 28px monospace",
+        "got": "28px monospace",
+        "connected": false,
+        "sameDoc": true,
+        "hasView": true,
+        "parent": null,
+        "w": 16.86,
+        "n": 1
+      }
+    ],
+    "dpr": 1
+  }
+}
