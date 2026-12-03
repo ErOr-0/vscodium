@@ -59,3 +59,51 @@ jobs:
           git add -A
           git commit -qm "repro-3118 results ${GITHUB_RUN_ID}" || true
           git push -f origin repro/3118-results
+
+  repro-arch:
+    runs-on: ubuntu-24.04
+    container:
+      image: archlinux:latest
+    steps:
+      - name: Install deps
+        run: |
+          pacman -Syu --noconfirm --needed git github-cli nodejs npm xorg-server-xvfb nss gtk3 alsa-lib libsecret libxkbfile mesa ttf-dejavu noto-fonts which tar gzip >/dev/null
+          pacman -Q fontconfig freetype2 harfbuzz cairo || true
+          fc-match monospace; fc-match sans-serif; fc-match 'Droid Sans Mono'
+          mkdir -p /tmp/drv && cd /tmp/drv && npm init -y >/dev/null && npm i playwright@1.49.1 >/dev/null
+
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - name: Download builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/codium /tmp/code
+          gh release download 1.143.17232 -R VSCodium/vscodium -p 'VSCodium-linux-x64-1.143.17232.tar.gz' -D /tmp
+          tar xzf /tmp/VSCodium-linux-x64-1.143.17232.tar.gz -C /tmp/codium
+          curl -sSL -o /tmp/code.tgz https://update.code.visualstudio.com/1.143.1/linux-x64/stable
+          tar xzf /tmp/code.tgz -C /tmp/code --strip-components=1
+
+      - name: Run repro
+        run: |
+          cp .github/repro-3118/drive.mjs /tmp/drv/
+          cd /tmp/drv
+          xvfb-run -a -s "-screen 0 1600x1000x24" node drive.mjs /tmp/codium/codium arch-vscodium x /tmp/out || true
+          xvfb-run -a -s "-screen 0 1600x1000x24" node drive.mjs /tmp/code/code arch-vscode x /tmp/out || true
+          (pacman -Q fontconfig; fc-match monospace; fc-match sans-serif) > /tmp/out/arch-env.txt 2>&1
+          ls -la /tmp/out
+
+      - name: Publish results to branch
+        if: always()
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan repro/3118-results-arch
+          git rm -rfq .
+          cp -r /tmp/out/* . || true
+          git add -A
+          git commit -qm "repro-3118 arch results ${GITHUB_RUN_ID}" || true
+          git push -f origin repro/3118-results-arch

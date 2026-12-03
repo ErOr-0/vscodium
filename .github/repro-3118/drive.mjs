@@ -54,6 +54,7 @@ try {
 					set: v, got: d.get.call(this), connected: c.isConnected,
 					sameDoc: c.ownerDocument === document, hasView: !!c.ownerDocument.defaultView,
 					parent: c.parentElement ? c.parentElement.className : null,
+					w: Math.round(this.measureText('W').width * 100) / 100,
 				});
 				log.set(key, (log.get(key) || 0) + 1);
 			},
@@ -78,16 +79,18 @@ try {
 			chain.push({ tag: el.tagName, cls: String(el.className).slice(0, 120), font: cs.font, ff: cs.fontFamily, fs: cs.fontSize, zoom: cs.zoom, ffs: cs.fontFeatureSettings, fsa: cs.fontSizeAdjust, inline: el.getAttribute('style')?.slice(0, 200) });
 		}
 		out.chain = chain;
-		const tmp = [...screen.querySelectorAll('canvas')].find(c => c.style.display === 'none');
+		const xterm = screen.closest('.xterm');
+		const tmp = [...xterm.querySelectorAll('canvas')].find(c => c.style.display === 'none');
+		out.hiddenCanvasParents = [...xterm.querySelectorAll('canvas')].filter(c => c.style.display === 'none').map(c => c.parentElement.className);
 		if (tmp) {
 			const ctx = tmp.getContext('2d');
-			out.tmpCanvasFontNow = ctx.font;
+			out.tmpCanvasFontNow = ctx.font + ' W=' + ctx.measureText('W').width;
 			ctx.font = 'normal 28px monospace';
-			out.tmpCanvasAfterManualSet = ctx.font;
+			out.tmpCanvasAfterManualSet = ctx.font + ' W=' + ctx.measureText('W').width;
 		}
 		const probe = document.createElement('canvas');
 		probe.style.display = 'none';
-		screen.appendChild(probe);
+		xterm.appendChild(probe);
 		const pctx = probe.getContext('2d', { willReadFrequently: true });
 		pctx.font = 'normal 28px monospace';
 		out.freshAttachedProbe = pctx.font + ' W=' + pctx.measureText('W').width;
