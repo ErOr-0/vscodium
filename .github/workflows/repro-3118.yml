@@ -1,0 +1,61 @@
+name: repro-3118
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches:
+      - repro/3118
+
+permissions:
+  contents: write
+
+jobs:
+  repro:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb libnss3 libgbm1 libasound2t64 libgtk-3-0 libxkbfile1 libsecret-1-0 fonts-dejavu-core fonts-noto-mono
+          mkdir -p /tmp/drv && cd /tmp/drv && npm init -y >/dev/null && npm i playwright@1.49.1 >/dev/null
+
+      - name: Download builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/codium /tmp/code
+          gh release download 1.143.17232 -R VSCodium/vscodium -p 'VSCodium-linux-x64-1.143.17232.tar.gz' -D /tmp
+          tar xzf /tmp/VSCodium-linux-x64-1.143.17232.tar.gz -C /tmp/codium
+          curl -sSL -o /tmp/code.tgz https://update.code.visualstudio.com/1.143.1/linux-x64/stable
+          tar xzf /tmp/code.tgz -C /tmp/code --strip-components=1
+          ls /tmp/codium | head; ls /tmp/code | head
+
+      - name: Run repro
+        run: |
+          cp .github/repro-3118/drive.mjs /tmp/drv/
+          cd /tmp/drv
+          for m in false true; do
+            xvfb-run -a -s "-screen 0 1600x1000x24" node drive.mjs /tmp/codium/codium vscodium $m /tmp/out || true
+            xvfb-run -a -s "-screen 0 1600x1000x24" node drive.mjs /tmp/code/code vscode $m /tmp/out || true
+          done
+          ls -la /tmp/out
+
+      - name: Publish results to branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan repro/3118-results
+          git rm -rfq .
+          cp -r /tmp/out/* . || true
+          git add -A
+          git commit -qm "repro-3118 results ${GITHUB_RUN_ID}" || true
+          git push -f origin repro/3118-results
