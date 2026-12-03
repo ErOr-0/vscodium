@@ -19,6 +19,7 @@ fs.writeFileSync(path.join(ud, 'User', 'settings.json'), JSON.stringify({
 	'window.titleBarStyle': 'custom',
 	'chat.disableAIFeatures': true,
 	'workbench.tips.enabled': false,
+	...JSON.parse(process.env.EXTRA_SETTINGS || '{}'),
 }, null, 2));
 const ws = fs.mkdtempSync('/tmp/ws-');
 
@@ -31,6 +32,7 @@ try {
 			'--no-sandbox', '--disable-gpu-sandbox',
 			'--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist',
 			'--skip-welcome', '--skip-release-notes', '--disable-workspace-trust', '--disable-extensions',
+			...(process.env.EXTRA_ARGS ? process.env.EXTRA_ARGS.split(' ') : []),
 			`--user-data-dir=${ud}`, `--extensions-dir=${fs.mkdtempSync('/tmp/ext-')}`, ws,
 		],
 		timeout: 120000,
