@@ -29,6 +29,7 @@ try {
 	app = await electron.launch({
 		executablePath: exe,
 		args: [
+			...(process.env.APP_DIR ? [process.env.APP_DIR] : []),
 			'--no-sandbox', '--disable-gpu-sandbox',
 			'--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist',
 			'--skip-welcome', '--skip-release-notes', '--disable-workspace-trust', '--disable-extensions',
@@ -41,6 +42,8 @@ try {
 	await page.waitForSelector('.monaco-workbench', { timeout: 120000 });
 	await page.waitForTimeout(4000);
 	result.workbenchClass = await page.evaluate(() => document.querySelector('.monaco-workbench')?.className);
+	result.versions = await app.evaluate(() => process.versions).catch(e => String(e));
+	result.userAgent = await page.evaluate(() => navigator.userAgent);
 
 	// Record every canvas font assignment from now on.
 	await page.evaluate(() => {
@@ -102,6 +105,28 @@ try {
 		out.detachedProbe = det.font + ' W=' + det.measureText('W').width;
 		out.fontLog = [...window.__fontLog.entries()].map(([k, n]) => ({ ...JSON.parse(k), n }));
 		out.dpr = window.devicePixelRatio;
+		const fonts = [" normal 14px 'Droid Sans Mono', monospace, monospace", "normal 14px 'Droid Sans Mono', monospace, monospace", '14px monospace', 'bold 14px "Fira Code", monospace'];
+		const places = {
+			detached: () => null,
+			xtermHidden: c => { c.style.display = 'none'; xterm.appendChild(c); },
+			xtermVisible: c => { c.style.position = 'absolute'; c.style.width = c.style.height = '1px'; xterm.appendChild(c); },
+			bodyHidden: c => { c.style.display = 'none'; document.body.appendChild(c); },
+			bodyVisible: c => { c.style.position = 'absolute'; c.style.width = c.style.height = '1px'; document.body.appendChild(c); },
+		};
+		const matrix = [];
+		for (const [place, setup] of Object.entries(places)) {
+			for (const wrf of [false, true]) {
+				for (const f of fonts) {
+					const c = document.createElement('canvas'); c.width = c.height = 8;
+					setup(c);
+					const ctx = c.getContext('2d', wrf ? { willReadFrequently: true } : undefined);
+					ctx.font = f;
+					matrix.push({ place, wrf, set: f, got: ctx.font, w: Math.round(ctx.measureText('W').width * 100) / 100 });
+					c.remove();
+				}
+			}
+		}
+		out.matrix = matrix;
 		return out;
 	});
 	const term = await page.$('.terminal-wrapper');

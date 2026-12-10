@@ -17,7 +17,10 @@ jobs:
     steps:
       - name: Install deps
         run: |
-          pacman -Syu --noconfirm --needed git github-cli nodejs npm xorg-server-xvfb weston nss gtk3 alsa-lib libsecret libxkbfile mesa ttf-dejavu noto-fonts ttf-jetbrains-mono ttf-fira-code which tar gzip >/dev/null
+          pacman -Syu --noconfirm --needed git github-cli nodejs npm xorg-server-xvfb weston nss gtk3 alsa-lib libsecret libxkbfile mesa ttf-dejavu noto-fonts ttf-jetbrains-mono ttf-fira-code which tar gzip unzip base-devel >/dev/null
+          pacman -Ss '^electron[0-9]*$' | grep -E '^extra/' || true
+          pacman -S --noconfirm --needed electron43 >/dev/null || echo 'electron43 not in repos'
+          pacman -Q electron43 || true
           pacman -Q fontconfig freetype2 harfbuzz cairo || true
           fc-match monospace; fc-match sans-serif; fc-match 'Droid Sans Mono'
           mkdir -p /tmp/drv && cd /tmp/drv && npm init -y >/dev/null && npm i playwright@1.49.1 >/dev/null
@@ -38,26 +41,23 @@ jobs:
 
       - name: Run repro
         run: |
+          mkdir -p /tmp/out
+          # How the AUR package launches VSCodium
+          git clone -q https://aur.archlinux.org/vscodium-electron-bin.git /tmp/aur || true
+          for f in /tmp/aur/*; do echo "===== $f"; cat "$f"; done > /tmp/out/aur-vscodium-electron-bin.txt 2>&1 || true
+          # Upstream Electron builds: the one VSCodium bundles (43.7.7) and the user's (43.8.9)
+          for v in 43.7.7 43.8.9; do
+            curl -sSL -o /tmp/e$v.zip https://github.com/electron/electron/releases/download/v$v/electron-v$v-linux-x64.zip && mkdir -p /tmp/e$v && unzip -q /tmp/e$v.zip -d /tmp/e$v || echo "no electron $v"
+          done
           cp .github/repro-3118/drive.mjs /tmp/drv/
           cd /tmp/drv
-          run() { # name, extra settings, extra args
-            for app in codium code; do
-              EXTRA_SETTINGS="$2" EXTRA_ARGS="$3" xvfb-run -a -s "-screen 0 1600x1000x24" node drive.mjs /tmp/$app/$app "$1-$app" x /tmp/out > /tmp/out-$1-$app.log 2>&1 || true
-            done
-          }
-          mkdir -p /tmp/out
-          run ligatures '{"terminal.integrated.fontLigatures.enabled":true,"terminal.integrated.fontFamily":"Fira Code"}' ""
-          run dpr150 '{}' "--force-device-scale-factor=1.5"
-          run dpr125-jbm '{"terminal.integrated.fontFamily":"JetBrains Mono","terminal.integrated.fontSize":12}' "--force-device-scale-factor=1.25"
-          run notomono '{"terminal.integrated.fontFamily":"Noto Sans Mono","terminal.integrated.fontSize":11}' ""
-          # Wayland (headless weston)
-          export XDG_RUNTIME_DIR=/tmp/xdg && mkdir -p $XDG_RUNTIME_DIR && chmod 700 $XDG_RUNTIME_DIR
-          (weston --backend=headless --socket=wayland-9 --width=1600 --height=1000 > /tmp/weston.log 2>&1 &) ; sleep 3
-          for app in codium code; do
-            WAYLAND_DISPLAY=wayland-9 EXTRA_ARGS="--ozone-platform=wayland" node drive.mjs /tmp/$app/$app "wayland-$app" x /tmp/out > /tmp/out-wayland-$app.log 2>&1 || true
+          X() { xvfb-run -a -s "-screen 0 1600x1000x24" "$@"; }
+          X node drive.mjs /tmp/codium/codium official-bundled x /tmp/out > /tmp/out/log-official.txt 2>&1 || true
+          [ -x /usr/lib/electron43/electron ] && APP_DIR=/tmp/codium/resources/app X node drive.mjs /usr/lib/electron43/electron arch-electron43 x /tmp/out > /tmp/out/log-arch-electron43.txt 2>&1 || true
+          for v in 43.7.7 43.8.9; do
+            [ -x /tmp/e$v/electron ] && APP_DIR=/tmp/codium/resources/app X node drive.mjs /tmp/e$v/electron upstream-electron-$v x /tmp/out > /tmp/out/log-upstream-$v.txt 2>&1 || true
           done
-          cp /tmp/weston.log /tmp/out/ || true
-          (pacman -Q fontconfig; fc-match monospace; fc-match sans-serif) > /tmp/out/arch-env.txt 2>&1
+          (pacman -Q fontconfig electron43; fc-match monospace) > /tmp/out/arch-env.txt 2>&1
           ls -la /tmp/out
 
       - name: Publish results to branch
@@ -66,9 +66,9 @@ jobs:
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout --orphan repro/3118-results-arch
+          git checkout --orphan repro/3118-results-electron
           git rm -rfq .
           cp -r /tmp/out/* . || true
           git add -A
           git commit -qm "repro-3118 arch results ${GITHUB_RUN_ID}" || true
-          git push -f origin repro/3118-results-arch
+          git push -f origin repro/3118-results-electron
