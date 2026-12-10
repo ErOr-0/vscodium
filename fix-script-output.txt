@@ -1,0 +1,4 @@
+fix_xterm_webgl_font: trimmed 2 font string(s) in node_modules/@xterm/addon-webgl/lib/addon-webgl.mjs
+fix_xterm_webgl_font: trimmed 2 font string(s) in node_modules/@xterm/addon-webgl/lib/addon-webgl.js
+/tmp/root-fixed/node_modules/@xterm/addon-webgl/lib/addon-webgl.mjs
+/tmp/root-fixed/node_modules/@xterm/addon-webgl/lib/addon-webgl.js
