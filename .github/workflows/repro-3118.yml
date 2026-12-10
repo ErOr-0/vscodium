@@ -42,22 +42,35 @@ jobs:
       - name: Run repro
         run: |
           mkdir -p /tmp/out
-          # How the AUR package launches VSCodium
-          git clone -q https://aur.archlinux.org/vscodium-electron-bin.git /tmp/aur || true
-          for f in /tmp/aur/*; do echo "===== $f"; cat "$f"; done > /tmp/out/aur-vscodium-electron-bin.txt 2>&1 || true
-          # Upstream Electron builds: the one VSCodium bundles (43.7.7) and the user's (43.8.9)
           for v in 43.7.7 43.8.9; do
-            curl -sSL -o /tmp/e$v.zip https://github.com/electron/electron/releases/download/v$v/electron-v$v-linux-x64.zip && mkdir -p /tmp/e$v && unzip -q /tmp/e$v.zip -d /tmp/e$v || echo "no electron $v"
+            curl -sSL -o /tmp/e$v.zip https://github.com/electron/electron/releases/download/v$v/electron-v$v-linux-x64.zip && mkdir -p /tmp/e$v && unzip -q /tmp/e$v.zip -d /tmp/e$v
           done
+          sha256sum .github/repro-3118/fix_xterm_webgl_font.mjs | tee /tmp/out/fix-script-sha.txt
+          # Two copies of the official app with node_modules.asar unpacked into a folder of the same name:
+          # one left as is (control), one patched with the fix script.
+          A=/tmp/codium/resources/app
+          ls -la $A | tee /tmp/out/app-layout.txt
+          for variant in plain fixed; do
+            cp -a $A /tmp/app-$variant
+            if [ -f /tmp/app-$variant/node_modules.asar ]; then
+              npx -y @electron/asar extract /tmp/app-$variant/node_modules.asar /tmp/nm-$variant
+              rm -rf /tmp/app-$variant/node_modules.asar /tmp/app-$variant/node_modules.asar.unpacked
+              mv /tmp/nm-$variant /tmp/app-$variant/node_modules.asar
+              mkdir -p /tmp/root-$variant && ln -s /tmp/app-$variant/node_modules.asar /tmp/root-$variant/node_modules
+            else
+              mkdir -p /tmp/root-$variant && ln -s /tmp/app-$variant/node_modules /tmp/root-$variant/node_modules
+            fi
+          done
+          node .github/repro-3118/fix_xterm_webgl_font.mjs /tmp/root-fixed 2>&1 | tee /tmp/out/fix-script-output.txt
+          grep -rl 'fontFamily}`.trim()' /tmp/root-fixed/node_modules/@xterm/addon-webgl/lib/ | tee -a /tmp/out/fix-script-output.txt
           cp .github/repro-3118/drive.mjs /tmp/drv/
           cd /tmp/drv
           X() { xvfb-run -a -s "-screen 0 1600x1000x24" "$@"; }
-          X node drive.mjs /tmp/codium/codium official-bundled x /tmp/out > /tmp/out/log-official.txt 2>&1 || true
-          [ -x /usr/lib/electron43/electron ] && APP_DIR=/tmp/codium/resources/app X node drive.mjs /usr/lib/electron43/electron arch-electron43 x /tmp/out > /tmp/out/log-arch-electron43.txt 2>&1 || true
-          for v in 43.7.7 43.8.9; do
-            [ -x /tmp/e$v/electron ] && APP_DIR=/tmp/codium/resources/app X node drive.mjs /tmp/e$v/electron upstream-electron-$v x /tmp/out > /tmp/out/log-upstream-$v.txt 2>&1 || true
+          for v in 43.8.9 43.7.7; do
+            for variant in plain fixed; do
+              APP_DIR=/tmp/app-$variant X node drive.mjs /tmp/e$v/electron electron-$v-$variant x /tmp/out > /tmp/out/log-$v-$variant.txt 2>&1 || true
+            done
           done
-          (pacman -Q fontconfig electron43; fc-match monospace) > /tmp/out/arch-env.txt 2>&1
           ls -la /tmp/out
 
       - name: Publish results to branch
@@ -66,9 +79,9 @@ jobs:
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout --orphan repro/3118-results-electron
+          git checkout --orphan repro/3118-results-fix
           git rm -rfq .
           cp -r /tmp/out/* . || true
           git add -A
           git commit -qm "repro-3118 arch results ${GITHUB_RUN_ID}" || true
-          git push -f origin repro/3118-results-electron
+          git push -f origin repro/3118-results-fix
